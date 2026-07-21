@@ -1,0 +1,28 @@
+export const STORAGE_KEYS = {
+  products: "cid_products",
+  categories: "cid_categories",
+  subcategories: "cid_subcategories",
+  shops: "cid_shops",
+  stores: "cid_stores",
+  employees: "cid_employees",
+  users: "cid_users",
+  orders: "cid_orders",
+  payments: "cid_payments",
+  commissions: "cid_commissions",
+  accounting: "cid_accounting",
+  payouts: "cid_payouts",
+  posSales: "cid_pos_sales",
+  promotions: "cid_promotions",
+  reviews: "cid_reviews",
+  notifications: "cid_notifications",
+  returns: "cid_returns",
+  disputes: "cid_disputes",
+  stockEntries: "cid_stock_entries",
+  cart: "cid_cart",
+  favorites: "cid_favorites",
+  auth: "cid_auth",
+  theme: "cid-theme",
+  seedVersion: "cid_seed_version",
+} as const;
+
+export const SEED_VERSION = "2026-07-21.1";

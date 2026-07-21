@@ -1,0 +1,146 @@
+@import "tailwindcss";
+
+:root {
+  --bg: #ffffff;
+  --fg: #0a0a0a;
+  --muted: #7a7a7a;
+  --faint: #b8b8b8;
+  --line: #ececec;
+  --hover: #f6f6f6;
+  --active: #f0f0f0;
+  --chip: #f4f4f4;
+  --danger: #c0392b;
+  --danger-bg: #fdeceb;
+  --success: #1f7a4d;
+  --success-bg: #e9f7f0;
+  --warning: #9a6b00;
+  --warning-bg: #fbf2df;
+  --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+:root[data-theme="dark"] {
+  --bg: #0a0a0a;
+  --fg: #ffffff;
+  --muted: #9a9a9a;
+  --faint: #5c5c5c;
+  --line: #1e1e1e;
+  --hover: #131313;
+  --active: #191919;
+  --chip: #151515;
+  --danger: #ff6b5e;
+  --danger-bg: #2a1512;
+  --success: #4fcd8c;
+  --success-bg: #0f2119;
+  --warning: #e0b13d;
+  --warning-bg: #241d0c;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0a0a0a;
+    --fg: #ffffff;
+    --muted: #9a9a9a;
+    --faint: #5c5c5c;
+    --line: #1e1e1e;
+    --hover: #131313;
+    --active: #191919;
+    --chip: #151515;
+    --danger: #ff6b5e;
+    --danger-bg: #2a1512;
+    --success: #4fcd8c;
+    --success-bg: #0f2119;
+    --warning: #e0b13d;
+    --warning-bg: #241d0c;
+  }
+}
+
+@theme inline {
+  --color-bg: var(--bg);
+  --color-fg: var(--fg);
+  --color-muted: var(--muted);
+  --color-faint: var(--faint);
+  --color-line: var(--line);
+  --color-hover: var(--hover);
+  --color-active: var(--active);
+  --color-chip: var(--chip);
+  --color-danger: var(--danger);
+  --color-danger-bg: var(--danger-bg);
+  --color-success: var(--success);
+  --color-success-bg: var(--success-bg);
+  --color-warning: var(--warning);
+  --color-warning-bg: var(--warning-bg);
+  --font-sans: var(--font-poppins);
+}
+
+* {
+  border-color: var(--line);
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--bg);
+  color: var(--fg);
+  font-family: var(--font-poppins), Arial, Helvetica, sans-serif;
+}
+
+::selection {
+  background: var(--fg);
+  color: var(--bg);
+}
+
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+::-webkit-scrollbar-track {
+  background: var(--bg);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--faint);
+  border-radius: 4px;
+}
+
+@keyframes reveal {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.reveal {
+  animation: reveal 0.6s var(--ease) both;
+}
+
+@keyframes marquee {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+.animate-marquee {
+  animation: marquee 22s linear infinite;
+}
+
+@keyframes pulse-dot {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.35;
+  }
+}
+
+.animate-pulse-dot {
+  animation: pulse-dot 1.6s var(--ease) infinite;
+}
